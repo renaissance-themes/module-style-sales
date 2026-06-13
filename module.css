@@ -1,0 +1,451 @@
+/* Vanilla/blank: Magento_Sales module CSS.
+   The customer order pages: My Orders history, the order VIEW pages (items,
+   invoices, shipments, refunds), the guest order search/view pages, the order
+   status badge + date under the page title, and the sidebar reorder block.
+
+   Ported from blank's Magento_Sales/web/css/source/_module.less (plus the
+   one-ruleset _widgets.less, see the banner at the bottom) against the
+   COMPILED pub/static/frontend/Magento/blank css (styles-m + styles-l).
+   blank's abs-* extends are resolved inline; blank's float columns (address
+   boxes, pager, Print action) are reproduced with flex / text-align, no
+   floats. The lib (@layer lib) already skins tables, pagination, block
+   titles, headings and links; this file only places and spaces. */
+@layer modules {
+
+  /* ===== order links (Items Ordered / Invoices / Shipments / Refunds) ======
+     The tab-like nav between an order's documents on the view pages. */
+  .order-links {
+    border-block-end: var(--border-width-base) solid var(--color-gray82); /* blank @border-color__base, #d1d1d1 */
+    margin-block-end: var(--indent-s); /* 10px */
+
+    & .item {
+      display: inline-block;
+      margin-inline-end: var(--indent-base); /* 20px */
+    }
+  }
+
+  /* ===== order actions toolbar (Reorder / Print Order) =====================
+     blank ships .action { margin: 0 20px 0 0 } and immediately overrides the
+     right margin to 30px; collapsed here to the net value. The Print action
+     moves to the right edge on desktop (below). */
+  .order-actions-toolbar {
+    margin-block-end: var(--indent-m); /* 25px */
+
+    & .action {
+      margin-block: 0;
+      margin-inline: 0 var(--indent-l); /* 30px */
+    }
+
+    & .action.print {
+      margin: 0;
+    }
+  }
+
+  /* ===== order details items ===============================================
+     The items table section shared by the view / invoice / shipment /
+     creditmemo pages. */
+  .order-details-items {
+    border-block-end: var(--border-width-base) solid var(--color-gray82); /* blank @border-color__base, #d1d1d1 */
+    margin-block-end: var(--indent-base); /* 20px */
+    padding-block-end: var(--indent-s); /* 10px */
+
+    /* "Items Ordered" / "Invoice #..." document title (.lib-heading(h3) +
+       inline-block; inline-block makes the heading margins take effect) */
+    & .order-title > strong {
+      display: inline-block;
+      font-size: var(--h3-font-size); /* 18px */
+      font-weight: var(--heading-font-weight-base); /* 300 */
+      line-height: var(--heading-line-height-base); /* 1.1 */
+      margin-block-start: var(--h3-margin-top); /* 15px */
+      margin-block-end: var(--h3-margin-bottom); /* @indent__s, 10px */
+    }
+
+    /* per-row Ordered/Shipped/Refunded quantity list (.abs-reset-list) */
+    & .items-qty {
+      margin: 0;
+      padding: 0;
+      list-style: none none;
+
+      & > li {
+        margin: 0;
+      }
+
+      & .item {
+        white-space: nowrap;
+      }
+
+      & .title::after {
+        content: ': ';
+      }
+    }
+
+    & .table-order-items {
+      & .product-item-name {
+        margin-block-start: 0;
+      }
+
+      /* one tbody per order item: a rule between items */
+      & tbody + tbody {
+        border-block-start: var(--border-width-base) solid var(--color-gray82); /* blank @border-color__base, #d1d1d1 */
+      }
+    }
+
+    /* product custom options dl under the item name */
+    & .item-options {
+      & dt {
+        margin: 0;
+      }
+
+      & dd {
+        margin-block: 0 1.5rem; /* 15px */
+        margin-inline: 0;
+      }
+
+      &.links {
+        & dt {
+          display: inline-block;
+
+          &::after {
+            content: ': ';
+          }
+        }
+
+        & dd {
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  /* Order items table column alignment. blank ships this from
+     Magento_Checkout's _cart.less (the .order-items selector is grouped with
+     .cart.table-wrapper there); the Vanilla Checkout port styles only the
+     cart, so the Sales half lives here next to its mobile counterpart. */
+  .order-items.table-wrapper {
+    & .col.price,
+    & .col.qty,
+    & .col.subtotal,
+    & .col.msrp {
+      text-align: end;
+    }
+  }
+
+  /* ===== order items pager (td.order-pager-wrapper in the items tfoot) ===== */
+  .order-pager-wrapper {
+    & .toolbar-amount {
+      padding-block-start: 3px;
+    }
+
+    /* the lib pager gives every item a right margin; blank zeroes the ends */
+    & .pages-items .item:first-child,
+    & .pages-items .item:last-child {
+      margin-inline-end: 0;
+    }
+  }
+
+  /* ===== order status badge + order date under the page title ============== */
+  .order-status {
+    /* .abs-status */
+    display: inline-block;
+    margin-block-end: var(--indent-base); /* 20px */
+  }
+
+  .page-title-wrapper .order-date {
+    margin-block: 0 var(--indent-base); /* 20px */
+    margin-inline: 0;
+  }
+
+  /* room between the h1 and the inline status badge */
+  .account .page-title-wrapper .page-title,
+  [class^='sales-guest-'] .page-title-wrapper .page-title,
+  .sales-guest-view .page-title-wrapper .page-title {
+    margin-inline-end: var(--indent-m); /* 25px */
+  }
+
+  /* ===== guest Orders and Returns search form ============================== */
+  .form-orders-search {
+    & .field.email,
+    & .field.zip {
+      margin-block-end: 0;
+    }
+  }
+
+  /* ===== sidebar reorder block ==============================================
+     The block heading (margin-bottom 15px, 18px/300 strong) comes from the
+     lib block component (.abs-block-title); only the Sales specifics here. */
+  .block-reorder {
+    & .product-item {
+      & .checkbox {
+        position: relative;
+        inset-block-start: 2px;
+        vertical-align: baseline;
+      }
+
+      /* checkbox label text is screen-reader only (.abs-visually-hidden) */
+      & .label {
+        border: 0;
+        clip: rect(0, 0, 0, 0);
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        padding: 0;
+        position: absolute;
+        width: 1px;
+      }
+
+      & .field.item {
+        display: inline-block;
+      }
+    }
+
+    & .product-item-name {
+      display: inline-block;
+    }
+
+    & .actions-toolbar {
+      margin: 1.7rem 0; /* 17px */
+      max-width: 17.8rem; /* 178px */
+    }
+  }
+
+  /* blank hides the "View All" subtitle in both sidebars (.abs-no-display) */
+  .sidebar-main .block-reorder .subtitle,
+  .sidebar-additional .block-reorder .subtitle {
+    display: none;
+  }
+
+  /* ===== order view: comments + payment method ============================= */
+  .block-order-details-comments {
+    margin-block: 0 var(--indent-xl); /* 40px */
+    margin-inline: 0;
+
+    & .comment-date {
+      font-weight: var(--font-weight-semibold); /* 600 */
+    }
+
+    & .comment-content {
+      line-height: 1.6;
+      margin-block: 0 var(--indent-base); /* 20px */
+      margin-inline: 0;
+    }
+  }
+
+  .block-order-details-view .box-content .payment-method {
+    & .title {
+      font-weight: var(--font-weight-regular); /* 400 */
+    }
+
+    & .content {
+      margin: 0;
+
+      & > strong {
+        font-weight: var(--font-weight-regular); /* 400 */
+
+        &::after {
+          content: ': ';
+        }
+      }
+    }
+  }
+
+  /* ===== account + guest-view sales blocks (.abs-account-blocks) ===========
+     "Order Information" block chrome on the logged-in (.account) and guest
+     order view pages. The .block-title margin and its strong's 18px/300 skin
+     come from the lib block component; blank's extra heading margins on the
+     title strong/box-title span are inert (the elements are inline) and are
+     not ported. Address/info .box columns go 2-up on desktop (below). */
+  .account .column.main .block:not(.widget),
+  [class^='sales-guest-'] .column.main .block:not(.widget),
+  .sales-guest-view .column.main .block:not(.widget) {
+    & .block-title > .action {
+      margin-inline-start: 1.5rem; /* 15px */
+    }
+
+    & .box-title {
+      display: inline-block;
+      margin-block: 0 var(--indent-xs); /* 5px */
+      margin-inline: 0;
+
+      & > span {
+        /* .lib-heading(h4) */
+        font-size: var(--h4-font-size); /* @font-size__base, 14px */
+        font-weight: var(--h4-font-weight); /* 700 */
+        line-height: var(--heading-line-height-base); /* 1.1 */
+      }
+
+      & > .action {
+        font-weight: var(--font-weight-regular); /* 400 */
+        margin-inline-start: var(--indent-s); /* 10px */
+      }
+    }
+
+    & .block-content {
+      & p:last-child {
+        margin-block-end: 0;
+      }
+
+      & .box {
+        margin-block-end: var(--indent-base); /* 20px */
+      }
+    }
+  }
+
+  /* ===== shipment tracking row ============================================== */
+  .order-tracking {
+    border-block-end: var(--border-width-base) solid var(--color-gray82); /* blank @border-color__base, #d1d1d1 */
+    margin: 0;
+    padding: var(--indent-base) 0; /* 20px */
+
+    & .tracking-title {
+      display: inline-block;
+    }
+
+    & .tracking-content {
+      display: inline-block;
+      margin-block: 0;
+      margin-inline: var(--indent-xs) 0; /* 5px */
+    }
+  }
+
+  /* ===== mobile (<= @screen__s, 639px) ====================================== */
+  @media (--screen-s-max) {
+    /* order items reflow to stacked cards (lib tables); name, prices and the
+       qty list sit side by side inside the card */
+    .account .order-details-items .table-order-items .product-item-name,
+    .account .order-details-items .table-order-items .price-including-tax,
+    .account .order-details-items .table-order-items .price-excluding-tax,
+    .account .order-details-items .table-order-items .items-qty {
+      display: inline-block;
+      vertical-align: top;
+    }
+
+    /* account list toolbar: blank floats .pages right and clears .limiter.
+       The pager list is inline-flex (lib), so text-align reproduces the
+       float; the limiter follows in normal flow (no clear needed). */
+    .account .toolbar .pages {
+      text-align: end;
+    }
+
+    .order-details-items thead {
+      display: block;
+
+      & tr,
+      & td {
+        display: block;
+      }
+    }
+
+    .table-wrapper .table.table-order-items tfoot td.order-pager-wrapper {
+      width: 100%;
+    }
+
+    /* stacked cells read left-aligned on a phone */
+    .order-items.table-wrapper .col.price,
+    .order-items.table-wrapper .col.qty,
+    .order-items.table-wrapper .col.subtotal,
+    .order-items.table-wrapper .col.msrp {
+      text-align: start;
+    }
+  }
+
+  /* ===== mobile (<= @screen__m, 767px) ====================================== */
+  @media (--screen-m-max) {
+    .order-pager-wrapper {
+      & .toolbar-amount {
+        inset-inline-start: inherit;
+        position: relative;
+        text-align: center;
+        inset-block-start: inherit;
+      }
+
+      & .pages {
+        text-align: center;
+      }
+
+      & .action.previous,
+      & .action.next {
+        margin: 0;
+      }
+    }
+  }
+
+  /* ===== desktop (>= @screen__m, 768px) ===================================== */
+  @media (--screen-m) {
+    .table-order-items {
+      & .subtotal,
+      & .amount {
+        text-align: end;
+      }
+
+      /* creditmemo table has its own column rhythm */
+      &.creditmemo {
+        & .col.qty,
+        & .col.discount,
+        & .col.subtotal {
+          text-align: center;
+        }
+
+        & .col.total {
+          text-align: end;
+        }
+      }
+    }
+
+    /* blank floats .pages right inside the pager td; the page list is
+       inline-flex (lib), so text-align reproduces it without the float */
+    .order-pager-wrapper .pages {
+      text-align: end;
+    }
+
+    /* Reorder stays left, Print Order moves to the right edge
+       (blank: .action.print { display: block; float: right; }) */
+    .order-actions-toolbar .actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .order-actions-toolbar .action.print {
+      margin-inline-start: auto;
+    }
+
+    /* tuck the date up under the desktop h1
+       (-ceil(@h1__margin-bottom__desktop / 2), -20px) */
+    .page-title-wrapper .order-date {
+      margin-block-start: -2rem;
+    }
+
+    /* account + guest-view sales blocks: the address/info .box columns go
+       2-up. blank floats odd boxes left / even right at 48.8% with a
+       clearfix on .block-content; flex with space-between reproduces the
+       float grid, and non-.box children (comments, paragraphs) keep the
+       full row like un-floated blocks did. */
+    .account .column.main .block:not(.widget) .block-content,
+    [class^='sales-guest-'] .column.main .block:not(.widget) .block-content,
+    .sales-guest-view .column.main .block:not(.widget) .block-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+
+      & > .box {
+        width: 48.8%;
+      }
+
+      & > :not(.box) {
+        width: 100%;
+      }
+    }
+
+    /* guest Orders and Returns search form width. blank ships this from the
+       theme's _forms.less, grouped with the password/advanced-search forms;
+       the Sales form's share is ported here. */
+    .form.form-orders-search {
+      min-width: 60rem; /* 600px */
+      width: 50%;
+    }
+  }
+
+  /* ===== widgets (_widgets.less) ============================================
+     blank's Magento_Sales/_widgets.less contains a single EMPTY ruleset
+     (.widget.block.orders.returns {}) and compiles to nothing; there is
+     nothing to port. */
+}
